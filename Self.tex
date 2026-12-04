@@ -1,9 +1,138 @@
 \documentclass{article}
 \usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath, amsthm, amsfonts}
 
-\title{LaTex成功之档}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cv}[2]{\begin{bmatrix}
+            #1\\
+            #2\\
+        \end{bmatrix}}
+
+\title{LaTex Beginner}
+\author{Single.pt}
+\date{December 3 2026}
+
+\renewcommand{\proofname}{Proof}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+
 \begin{document}
 \maketitle
-\section{MVP结算画面}
-老子调了一整个经济课 tm终于调好了 太不容易了
+
+    \section{Definitions of \textbf{e}}
+
+        \begin{enumerate}
+        \item Let's begin with a euler's formula: $e^{i\pi}+1=0$
+        \item  We can write it as a \textbf{limit}:
+        \begin{equation}
+        \begin{split}
+        %\label{limit}
+            e&=\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n \\
+            &=\lim_{n\to\infty}\frac{n}{\sqrt[n]{n!}}\\
+            &=\lim_{t\to 0}(1+t)^{\frac{1}{t}}
+        \end{split}
+        \end{equation}
+
+        \item We can do it as a \textit{sum}:
+    
+        \begin{equation}
+            e=\sum_{n=0}^{\infty}\frac{1}{n!}
+        \end{equation}
+
+        \item We know \textbf{Taylor expansion}:
+
+        \begin{multline}
+            e^x\approx 1+x+\frac{x^2}{2}+\frac{x^3}{3}+\frac{x^4}{4}+\frac{x^5}{5}+\frac{x^6}{6}+\frac{x^7}{7}\\
+            +\frac{x^8}{8}+\frac{x^9}{9}+\frac{x^{10}}{10}+\frac{x^{11}}{11}+\frac{x^{12}}{12}+\frac{x^{13}}{13}+\frac{x^{14}}{14}...
+        \end{multline}
+
+        \item We can also use \underline{continued fractions}:
+        \begin{equation}
+            e=2+\frac{1}{1+\frac{1}{2+\frac{2}
+            {3+\frac{3}{4+\frac{4}{5+\ddots}}}}}
+        \end{equation}
+    \end{enumerate}
+
+    %Equation \ref{limit} was really cool!
+
+    \section{Integrals and Linear Algebra}
+
+        $$\int_a^bf(x)dx$$
+        $$\iiint f(x, y, z)dxdydz$$
+
+        $$\vec{v}=<v_1, v_2, v_3>$$
+        $$\vec{v}\cdot \vec{w}$$
+
+        $$\begin{bmatrix}
+            1&2&3\\
+            4&5&6
+        \end{bmatrix}$$
+
+
+    \section{Include graphics}
+
+        \begin{figure}
+            \includegraphics[width=\textwidth]{壁纸云.jpg}
+            \caption{screen page}
+            \label{image}
+        \end{figure}
+
+        Figure \ref{image} is the wall paper of my laptop.
+
+
+    \newpage
+    \section{Tables}
+
+        \begin{table}
+            \caption{A random table}
+            \label{random table}
+            \begin{center}
+            \begin{tabular}{|c|c|}
+                \hline
+                price&population \\\hline
+                3&40000000000 \\\hline
+            \end{tabular}   
+            \end{center}
+        \end{table}
+
+        In Table \ref{random table}, it includes field called price and population.
+
+
+    \section{Theorems}
+
+        \begin{theorem}
+            [First theorem]This is the first theorem
+        \end{theorem}
+        \begin{proof}
+            We can start our proof for the first theorem
+        \end{proof}
+
+        \begin{theorem}
+            [Second theorem]This is the second theorem
+        \end{theorem}
+
+        \begin{corollary}
+            This is the first corollary of the second theorem
+        \end{corollary}
+
+        \begin{corollary}
+            This is the second corollaary of the second theorem
+        \end{corollary}
+
+    \section{Create Own Functions}
+        The real numbers $\R$
+
+        I could do 
+        $$\begin{bmatrix}
+            a\\
+            b\\
+        \end{bmatrix}$$
+
+        I could also use a new command
+        $$\cv{x}{y}$$
+
 \end{document}

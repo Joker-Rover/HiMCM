@@ -1,0 +1,71 @@
+\documentclass[twoside]{report}
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{natbib}
+\usepackage{lipsum}
+
+\newgeometry{
+    top=0.75in,
+    bottom=0.5in, 
+    outer=0.75in,
+    inner=0.75in,
+}
+
+\title{Thesis\\
+{\Large The First Thesis}}
+\date{December 4 2026}
+\author{Single.pt}
+
+\include{Renew}
+
+\begin{document}
+\maketitle
+
+    \chapter*{Abstract}
+        \lipsum[1-4]
+
+    \chapter*{Acknowledgements}
+        \lipsum[1-2]
+
+    \tableofcontents
+    \listoffigures
+    \listoftables
+
+    \chapter{The First Section}
+        \section{First}
+            \begin{figure}[h]
+                \centering
+                \includegraphics[width=\textwidth{}]{壁纸云.jpg}
+                \caption{A beautiful picture}
+                \label{pic}
+            \end{figure}
+        \section{Second}
+            I can reference Einstein \cite{einstein1905}
+            
+            I can reference Knuth \cite{knuth1984}
+            
+            I can reference Turing \cite{turing1950}
+        \section{Third}
+            I can also do a footnote here!\footnote{This is the first footnote}
+
+    \chapter{The Second}
+        \section{First}
+            \lipsum{1-20}
+        \section{Second}
+            \begin{table}[h]
+                \caption{The SCIE Houses and Points}
+                \label{house}
+                \begin{center}
+                \begin{tabular}{c|c|c|c}
+                    Fire&Metal&Wood&Water\\\hline
+                    30&53&43&32\\
+                \end{tabular}
+                \end{center}
+            \end{table}
+        \section{Third}
+
+    \bibliographystyle{plain}
+    \bibliography{ref}
+
+\end{document}
